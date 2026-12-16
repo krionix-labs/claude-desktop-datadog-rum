@@ -1,0 +1,28 @@
+Normalized pseudocode with public identifiers replaced.
+Source: shared-l-p-m-w-14-B2pSWTbE.js, cached December 14, 2026 at 21:37 UTC
+SDK: vendor-datadog 7.6.0
+Bundled ion-dist.asar has matching core settings with handler OFb.
+
+ih = (function(e) {
+  return {
+    applicationId: "<redacted shared application id>",
+    clientToken: "<redacted public browser client token>",
+    site: "us5.datadoghq.com",
+    service: "claude-ai",
+    env: "production",
+    version: <build id or "unknown">,
+    allowedTracingUrls: [oh],
+    excludedActivityUrls: QQ,
+    sessionSampleRate: 100,
+    telemetrySampleRate: 0,
+    sessionReplaySampleRate: 0,
+    defaultPrivacyLevel: "mask",
+    trackUserInteractions: false,
+    trackResources: true,
+    trackLongTasks: true,
+    trackViewsManually: true,
+    enablePrivacyForActionName: true,
+    trackingConsent: e,
+    beforeSend: Cb
+  }
+});

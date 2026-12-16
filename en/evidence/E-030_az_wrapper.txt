@@ -1,0 +1,29 @@
+E-030 · Action wrapper
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The wrapper can call addAction and, when duration is present, addTiming. Si and oV can suppress actions. Immediate delivery still has guards. Check each local binding before attributing a call.
+
+Component: assets_v1_shared-160-B9MDH0Nz.js (bundled ion-dist.asar)
+SHA-256 component: 5b0f20ddd1cd9d27a8995ee57aea9cc45ab7773e7641ec14923c51059a18aa3c
+Locator: var az=gB(vc,Sp.O11Y_INTERNALS); function vc(e,t={})
+
+Excerpt:
+var az=gB(vc,Sp.O11Y_INTERNALS);
+function vc(e,t={}){
+  if(Si()||oV(e))return;
+  let{duration:n,attributes:r,immediate:i,attributesAtSend:a,dropAtSend:o,measuredFrom:s,keepsEndingView:c,companion:l}=t,
+      u=performance.timeOrigin+performance.now(),d=u;
+  if(nY(r?.overlay_id)||nY(r?.preload_entry_id)||nY(r?.chunk_load_tag)||r&&h1(r)||typeof performance<"u"&&!(performance.now()<=3e10))return;
+  let f=typeof n=="number"&&n>=0&&n<=1e9,p={...r,...f&&{duration_ms:n}};
+  if(Jh(e,p)){[o,a,s,l].every(e=>e===void 0)&&!vA(p)&&o6(e,p);return}
+  let m=(t,r)=>{
+    ...
+    if((r===void 0?we(i,performance.timeOrigin+performance.now())||we():we(i,u))||o?.()===!0||vA(p))return;
+    let c=a?.();
+    if(c!==void 0&&(vA(c)||h1(c)))return;
+    Object.assign(p,c),t!==void 0&&(p.rum_emit_deferred_ms=t),
+    r===void 0?mx.addAction(e,p):mx.addAction(e,p,r),f&&mx.addTiming(e,n);
+    ...
+  };
+  ...
+  let h=()=>{zi(m)};i?h():w0(h,{asDefault:!0,ready:l?.ready})
+}

@@ -1,0 +1,14 @@
+E-041
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компонент: assets_v1_shared-26-Rp3QZ6E4.js
+Версия: 19.9903.1.0
+SHA-256: eb775464e77cced8ef63b5f5e3a28220291ec925eb8f5d9b59a0697ed1e57fff
+Ориентир: function _b; az("chat.code_stream_render")
+Метод: чтение helper и вызова.
+Утверждение: атрибут `text_repr` — это не текст и не сниппет, а категория символов (`latin1`/`bmp`/`astral`); передаются длина текста, число строк и флаги. Текст кода/ответа в этот RUM-атрибут не входит.
+Ограничения: другие события могут содержать свободные поля; это доказательство относится только к `text_repr`.
+
+Фрагмент:
+function _b(e){let t=1,n=0,r=!1,i=!1,a=!1;for(let o=0;o<e.length;o++){let s=e.charCodeAt(o);s===10?(t+=1,r&&=(n+=1,!1)):s>255&&(r=!0,i=!0,s>=55296&&s<=57343&&(a=!0))}return r&&(n+=1),{lineCount:t,textRepr:a?"astral":i?"bmp":"latin1",twoByteLines:n}}
+...
+az("chat.code_stream_render",{measuredFrom:t.streamStart,attributes:{...s,...,text_len:a.length,text_len_at_start:t.textLenAtStart,line_count:c.lineCount,text_repr:c.textRepr,...}})

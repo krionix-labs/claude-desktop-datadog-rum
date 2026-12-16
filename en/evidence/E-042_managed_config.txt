@@ -1,0 +1,28 @@
+E-042 · Managed schema
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The schema lists two settings for 3p with default false and failClosedValue true. It does not show a personal subscription control or its runtime state.
+
+Component: app.asar, `.vite/build/managedConfigSchemas.js` (Electron)
+SHA-256 app.asar: 85c7ed7770a4ccd6fe24ce6f4daffc78106717f267ad9fd986f5862fa4162201
+SHA-256 unpacked managedConfigSchemas.js: debe49835b4b0ce7913e1faa5caf877daf09eaf9d77ee8475de1844236060073
+Locator: disableEssential / disableNonessential (schema)
+
+Excerpt:
+disableEssential:I(w().optional(),{
+  flatKey:"disableEssentialTelemetry",
+  readers:["desktop","code"],
+  support:{enabled:{scopes:["3p"],availableInVersion:"1.2581.0"},selfHosted:{execution:"none",why:"Counts as true on a session host; reports can leave until a server names the host"}},
+  remotePolicy:{default:!0,applyUnverified:!0},
+  failClosedValue:!0,sourceShownInSettings:!0,
+  title:H({defaultMessage:"Block essential telemetry",id:"rdKIIOydC8"}),
+  default:!1,category:"telemetry"
+}),
+disableNonessential:I(w().optional(),{
+  flatKey:"disableNonessentialTelemetry",
+  readers:["desktop","code"],
+  support:{enabled:{scopes:["3p"],availableInVersion:"1.2581.0"},selfHosted:{execution:"none",why:"Always counts as true: Desktop sends Anthropic no usage analytics"}},
+  remotePolicy:{default:!0,applyUnverified:!0},
+  failClosedValue:!0,sourceShownInSettings:!0,
+  title:H({defaultMessage:"Block nonessential telemetry",id:"oo4Av05fBn"}),
+  default:!1,category:"telemetry"
+})

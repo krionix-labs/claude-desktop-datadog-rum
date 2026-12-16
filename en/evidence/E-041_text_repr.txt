@@ -1,0 +1,12 @@
+E-041 · Character class
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The helper derives line count and character class. The text_repr value classifies characters. Other fields require their own review.
+
+Component: assets_v1_shared-26-Rp3QZ6E4.js
+SHA-256: eb775464e77cced8ef63b5f5e3a28220291ec925eb8f5d9b59a0697ed1e57fff
+Locator: function _b; az("chat.code_stream_render")
+
+Excerpt:
+function _b(e){let t=1,n=0,r=!1,i=!1,a=!1;for(let o=0;o<e.length;o++){let s=e.charCodeAt(o);s===10?(t+=1,r&&=(n+=1,!1)):s>255&&(r=!0,i=!0,s>=55296&&s<=57343&&(a=!0))}return r&&(n+=1),{lineCount:t,textRepr:a?"astral":i?"bmp":"latin1",twoByteLines:n}}
+...
+az("chat.code_stream_render",{measuredFrom:t.streamStart,attributes:{...s,...,text_len:a.length,text_len_at_start:t.textLenAtStart,line_count:c.lineCount,text_repr:c.textRepr,...}})

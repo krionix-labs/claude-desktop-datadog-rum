@@ -1,0 +1,17 @@
+E-031 · Literal calls
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+185 literal call sites in the original sample yield 161 names. The 18 dynamic expressions do not resolve to a fixed list. The separate import check identifies a collision in shared-3.
+
+Components: index-z5XHsaqJ.js; assets_v1_shared-0-CCCzegjP.js; assets_v1_shared-51-CN9mV57H.js
+SHA-256 index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+SHA-256 shared-0: ed7b4adf6d9d2c0eaf2bcf79ec448347b8d661ec86f889132151e7da6153c71d
+SHA-256 shared-51: d21558b44699e5030177a79c52d175c023a7f8d435f4c8c6420ca38c340ef131
+
+Excerpt (literal call examples):
+az("chat.composer_typing_latency",{attributes:e})
+az("app.consent_desktop_launch_read",{attributes:{outcome:e,surface:t,...n===void 0?{}:{after_failure:n}},immediate:!0})
+az("page.find_in_page",{attributes:{trigger:r,is_first_search:i,match_count_bucket:LD(c.total),...}})
+az("chat.conversation_search.results",{attributes:{variant:nf(p.body),result_count:e,zero_results:e===0}})
+
+Excerpt (dynamic template):
+az(`${e.name}_loaf`,{attributes:{...e.attributes},dropAtSend:e.dropAtSend,companion:{...}})

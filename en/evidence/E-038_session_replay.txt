@@ -1,0 +1,20 @@
+E-038 · Session Replay
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+Sampling is zero. SDK code supports explicit manual operation under conditions. Encoder mode disables replay. No application start call was observed in the examined modules.
+
+Components: remote vendor-datadog-BAS_vFDA.js (SDK 7.6.0); remote/local configuration RUM
+SHA-256 SDK: b8b0cdf9c45a3d6cf75157a125e60e0d0f0b084107ce9a03398f650ee315d6f5
+SHA-256 remote config: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+Locator: sessionReplaySampleRate; startSessionReplayRecordingManually; startSessionReplayRecording
+
+Excerpt:
+let a=e.sessionReplaySampleRate??0;
+return{applicationId:e.applicationId,...,sessionReplaySampleRate:a,
+  startSessionReplayRecordingManually:e.startSessionReplayRecordingManually===void 0?a===0:!!e.startSessionReplayRecordingManually,
+  ...,trackUserInteractions:!!(e.trackUserInteractions??!0),...}
+
+startSessionReplayRecording:N($k$(32,t=>{e.start(t),t?.force})),
+stopSessionReplayRecording:N(()=>e.stop()),
+
+Excerpt (encoder-mode warning, remote shared-l-p-m-w-14):
+qt&&((y.sessionReplaySampleRate??0)>0&&C7.__errorMarked(["[DatadogRUM] Session Replay is unavailable with the encoder-mode client; forcing sessionReplaySampleRate to 0"],...),"..." )

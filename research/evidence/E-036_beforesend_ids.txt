@@ -1,0 +1,29 @@
+E-036
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компонент: assets_v1_shared-160-B9MDH0Nz.js; remote shared-l-p-m-w-14-B2pSWTbE.js
+Версия: 19.9903.1.0
+SHA-256 local shared-160: 5b0f20ddd1cd9d27a8995ee57aea9cc45ab7773e7641ec14923c51059a18aa3c
+SHA-256 remote: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+Ориентир: lj, Z9, U8, W0, Q9; Kaf/telemetry.session_ids_reportable
+Метод: чтение beforeSend/scrub-хелперов; отдельный отрицательный поиск удаления `usr` в beforeSend.
+Утверждение: ключи `conversation_uuid`/`session_id` не удаляются безусловно: UUID-значение может сохраняться; отдельный фильтр `Kaf` зависит от `telemetry.session_ids_reportable`. Правила `W0` не покрывают ключи `file_uuid` и `message_id` отдельной веткой; для них сохраняется риск. `usr` (id/account/org/plan) в beforeSend не удаляется — это отдельный пользовательский контекст SDK.
+Ограничения: значение `session_ids_reportable` в текущем запуске не читалось; `Kaf` импортируется; окончательная отправка не перехватывалась.
+
+Фрагмент:
+var lj=/(?:session_?id|session_grouping_id|conversation_uuid)$/i,MU=/^sha256_[0-9a-f]{64}$/;
+function Z9(e){return lj.test(e)}
+function U8(e,t){return t===""||t.startsWith("local_")||MU.test(t)||/conversation_uuid$/i.test(e)&&Ki(t)}
+function W0(e,t){
+  return typeof t=="string"
+    ?/[0-9a-f]{8}-[0-9a-f]{4}-3ccd-/i.test(t)||/(?:plugin|skill)_\d\d[A-Za-z0-9]{22}/.test(t)||e.endsWith("snapshot_uuid")?!0
+      :Z9(e)?!U8(e,t):/conversation_?id$/i.test(e)&&Da(t)||/(?:^|[^A-Za-z0-9])(?:chan|cmsg)_\w/.test(t)||/(?:^|[^A-Za-z0-9])file_[A-Za-z0-9]{20}/.test(t)
+    :Z9(e)
+}
+function Q9(e,t){if(!t)return e;let n=e,r=null;for(let[e,t]of Object.entries(n))t!==void 0&&W0(e,t)&&(r??={...n},delete r[e]);return r??e}
+
+Фрагмент (вызов фильтра):
+e.context=Kaf(e.context,!sSc().telemetry.session_ids_reportable)
+...
+e.context=Kaf(e.context,!Hd().telemetry.session_ids_reportable)   // удалённая сборка
+
+ПРИМЕЧАНИЕ: в удалённом модуле shared-l-p-m-w-8 ... объект конфигурации содержит `telemetry:{session_ids_reportable:!0}`; это значение по умолчанию в доступном коде, фактическое runtime-значение не проверялось.

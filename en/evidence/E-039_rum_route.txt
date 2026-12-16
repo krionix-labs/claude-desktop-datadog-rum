@@ -1,0 +1,17 @@
+E-039 · Delivery route
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+A flag and request conditions select a relative path or the US5 intake host. Retry logic supports fallback. The route and server-side handling in a real session remain unknown.
+
+Component: local index-z5XHsaqJ.js (also remote shared-l-p-m-w-14)
+SHA-256 local index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+Locator: uQY, wpa, FcX, app.rum_intake_fallback
+
+Excerpt:
+function uQY({path:e,parameters:t,subdomain:n},r,i){
+  let a=t?`${e}?${t}`:e;
+  if(r&&!n&&e===VDQ&&wpa(t))return a+(i===void 0?"":`${t?"&":"?"}build_ts=${i}`);
+  let o="us5.datadoghq.com".split("."),s=`browser-intake-${o.slice(0,-1).join("-")}.${o.at(-1)}`;
+  return`https://${n?`${n}.`:""}${s}${a}`
+}
+function wpa(e){... if(xaD())return!1; let t=/(?:^|&)_dd\.retry_count=(\d+)&_dd\.retry_after=(\d+)(?:&|$)/.exec(e); ...}
+function FcX(e,t){... az("app.rum_intake_fallback",{attributes:{trigger:e,status:t,page_age_ms:n}}) ...}

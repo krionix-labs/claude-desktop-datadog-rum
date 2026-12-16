@@ -1,0 +1,34 @@
+Нормализованное представление с заменами и пропусками. Псевдокод для чтения.
+Источник: shared-l-p-m-w-14-B2pSWTbE.js
+Сборка: загружена 2026-12-14 21:37 UTC
+Версия SDK: vendor-datadog 7.6.0
+
+Публичные идентификаторы приложения в выдержке заменены маркерами.
+Они присутствуют в проверенных файлах.
+
+ih = (function(e) {
+  return {
+    applicationId: "<redacted shared application id>",
+    clientToken: "<redacted public browser client token>",
+    site: "us5.datadoghq.com",
+    service: "claude-ai",
+    env: "production",
+    version: <build id or "unknown">,
+    allowedTracingUrls: [oh],
+    excludedActivityUrls: QQ,
+    sessionSampleRate: 100,
+    telemetrySampleRate: 0,
+    sessionReplaySampleRate: 0,
+    defaultPrivacyLevel: "mask",
+    trackUserInteractions: false,
+    trackResources: true,
+    trackLongTasks: true,
+    trackViewsManually: true,
+    enablePrivacyForActionName: true,
+    trackingConsent: e,
+    beforeSend: Cb
+  }
+});
+
+В локальном ion-dist.asar присутствует тот же набор значений;
+обработчик там называется OFb.

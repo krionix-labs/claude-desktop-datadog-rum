@@ -1,0 +1,22 @@
+E-040
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компоненты: assets_v1_shared-160-B9MDH0Nz.js; vendor-datadog-BAS_vFDA.js (7.6.0)
+Версия: 19.9903.1.0; SDK 7.6.0
+SHA-256 shared-160: 5b0f20ddd1cd9d27a8995ee57aea9cc45ab7773e7641ec14923c51059a18aa3c
+SHA-256 SDK: b8b0cdf9c45a3d6cf75157a125e60e0d0f0b084107ce9a03398f650ee315d6f5
+Ориентир: mx Proxy; ob; onGrantedOnce; tryToInit
+Метод: чтение обёртки RUM и инициализации SDK.
+Утверждение: вызовы RUM до установки адаптера помещаются в очередь (до 500); RUM-клиент инициализируется только после `trackingConsent:"granted"` через `onGrantedOnce`. При отказе/нечитаемом согласии инициализация не завершается, очередь остаётся в памяти страницы и не отправляется; при переполнении первая не-consent запись удаляется.
+Ограничения: не проверялось, может ли очередь пережить навигацию/перезапуск; фактическая сеть не наблюдалась. Это не доказывает отправку событий до согласия.
+
+Фрагмент:
+var KK={getAccount:()=>({}),...,getUser:()=>({}),getViewContext:()=>({})},Oy,YpT=[];
+function ob(e,t=!1){if(YpT.push({run:e,consent:t})>500){let e=YpT.findIndex(e=>!e.consent);YpT.splice(Math.max(e,0),1)}}
+var mx=new Proxy({},{get(e,t){return Oy?Reflect.get(Oy.datadogRum,t):t in KK?KK[t]:(...e)=>ob(n=>Reflect.get(n.datadogRum,t)(...e),t==="setTrackingConsent")}});
+
+Фрагмент (SDK init):
+n.tryToInit(a.trackingConsent),
+n.onGrantedOnce((()=>{
+  if(S){C.warn("The RUM SDK is not supported in a web or service worker environment.");return}
+  (Gn()?Si():L(xi)(a,n)).then((e=>{e&&(f=e,v())})).catch(F)
+}))

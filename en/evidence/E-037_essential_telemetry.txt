@@ -1,0 +1,21 @@
+E-037 · Destination class
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+datadog-rum and crash reports use the essential key. The separate Anthropic telemetry entry uses the nonessential key. This mapping alone cannot determine consent or deployment.
+
+Component: local ion-dist.asar (index-z5XHsaqJ.js / shared-51); remote shared-l-p-m-w-14
+SHA-256 local index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+SHA-256 remote: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+Locator: datadog-rum, telemetryOff, xp/my
+
+Excerpt:
+"datadog-rum":{toggleKey:"disableEssentialTelemetry",label:EO({defaultMessage:"Essential telemetry",id:"4tdiEppQ3S"}),endpoints:({anthropicHost:e})=>[{host:e,path:"/api/v2/rum",exactPath:!0,origin:"renderer",cspDirective:[],undeliveredAs503:!0,purpose:lF},...W$.map(e=>({host:e,origin:"renderer",purpose:lF}))]},
+"anthropic-telemetry":{toggleKey:"disableNonessentialTelemetry",label:EO({defaultMessage:"Nonessential telemetry",id:"UzLHrala3Q"}),...}
+
+function xp(e,t){switch(t){
+  case"disableEssentialTelemetry":return(e.telemetry?.disableEssential??e.disableEssentialTelemetry)===!0;
+  case"disableNonessentialTelemetry":return(e.telemetry?.disableNonessential??e.disableNonessentialTelemetry)===!0;
+}}
+z0={telemetryOff:()=>!!cM()?.disableEssentialTelemetry||B$()?.ci===!0,...}
+
+Downloaded build:
+vb={telemetryOff:(()=>eW(HA()?.disableEssentialTelemetry)||dA()?.ci===!0),...}

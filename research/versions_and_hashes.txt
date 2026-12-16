@@ -1,0 +1,67 @@
+Объект: Claude Desktop для Windows
+Пакет: Claude_19.9903.1.0_x64__pzs8sxrjxfjjc
+Package version: 19.9903.1.0
+claude.exe FileVersion: 19.9903.1
+claude.exe ProductVersion: 19.9903.1
+
+Подпись claude.exe:
+  Status: Valid
+  Signer subject: CN="Anthropic, PBC", O="Anthropic, PBC"
+  Issuer: DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+
+ОС:
+  Caption: Майкрософт Windows 11 Pro
+  DisplayVersion: 26H2
+  CurrentBuild: 26300
+  UBR: 10251
+  OSArchitecture: 64-разрядная
+  Примечание: HKLM\...\CurrentVersion\ProductName = "Windows 10 Pro" (унаследованное значение).
+
+SHA-256 установленных файлов:
+claude.exe
+  size 250943824
+  f5d7f55db6b26fa086fda07df2f263fc0a941b1b2aa93f4bbaa687f6c6aa9eb2
+
+app.asar
+  size 131481260
+  85c7ed7770a4ccd6fe24ce6f4daffc78106717f267ad9fd986f5862fa4162201
+
+ion-dist.asar
+  size 235859254
+  1677f0f5732ab8b874d5631f8e207e721f4c9b6ccc7e194fa963851dc42fb86a
+
+resources\cowork-svc.exe
+  size 12590928
+  455da71187d40294d42f22548173bb1b13ac02bac7b9d7d56f3278bde1cf2786
+
+AppxManifest.xml
+  size 12770
+  6b5beb3afac7b66f7091ca3ec66b2e1df4714e94e917995091c04b594e2e27d0
+
+app\version
+  content 45.7.0 (служебный файл Electron; не версия продукта)
+  size 6
+  6a703f6b631a0fe04a868509c981444cee48478746aa913e1ad2ba559da03138
+
+Локальный vendor-datadog из ion-dist.asar:
+  size 101009
+  27be37d296daaf692a4a73bba14b40b120597a3101dbaa76aad11ea8f3d317e6
+  версии в служебных комментариях: browser-core 7.6.0, browser-rum-core 7.6.0
+
+Удалённые vendor-datadog (распакованные тела):
+  vendor-datadog-BAS_vFDA.js
+    size 104537
+    b8b0cdf9c45a3d6cf75157a125e60e0d0f0b084107ce9a03398f650ee315d6f5
+
+Удалённая обвязка RUM (распакованные тела):
+  shared-l-p-m-w-14-B2pSWTbE.js
+    size 543141
+    8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+
+  shared-l-p-m-w-8-B7-GlDxV.js
+    size 837385
+    18340a6fcf402ca79bb4f038babd2ebce35169a1a65a0601c6550ef9db518786
+
+Размеры claude.exe, app.asar и ion-dist.asar совпадают с перечнем,
+зафиксированным в предыдущем аудите 15.12.2026. Прямой копии для
+побайтового сравнения в материалах нет.

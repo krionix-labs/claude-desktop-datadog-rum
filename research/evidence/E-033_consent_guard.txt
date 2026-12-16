@@ -1,0 +1,33 @@
+E-033
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компоненты: shared-l-p-m-w-14-B2pSWTbE.js (remote), локальный index-z5XHsaqJ.js
+Версия: 19.9903.1.0
+SHA-256 remote: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+SHA-256 local index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+Ориентир: s0 в init; h_ в remote; shellRum-ветка
+Метод: чтение кода инициализации RUM.
+Утверждение: `s0` — вычисляемый флаг, объединяющий Unreadable/held состояние согласия и несколько внешних предикатов; при `s0=true` итоговый `trackingConsent` — `not-granted` даже при `qS()===true`. Ветка `shellRum` дополнительно принудительно ставит `not-granted`.
+Ограничения: `_E`, `h$`, `eA` и `bY` импортируются из других модулей; их внутреннее условие не раскрыто в доступной выборке. `h_` проверяет префикс пути `${Xc}/panel/`, но `Xc` в выдержке не определён.
+
+Фрагмент (remote):
+e=bT();iX(e!==null&&Hq(e.ipCountry)),zT();
+var e=bY(),r=eA();
+s0=e.state==="unreadable"||e.held||_E()||h_()||h$()||r!==void 0;
+var e=s0,r=qS(),i=r?"granted":C5(bT())?"unknown":"declined";
+...
+e=r&&!e;e&&rF();
+...
+var s=ih(e?"granted":"not-granted"),t=o.shellRum?.keeps;
+a({...s,...t&&{beforeSend:((n,e)=>t(n,(()=>s.beforeSend?.(n,e))))},...o.shellRum&&{trackingConsent:"not-granted",...""},...})
+
+Фрагмент (h_):
+h_=(function(){return et(S.pathname).startsWith(Hc)})
+...
+Hc=`${Xc}/panel/`
+
+Фрагмент (local init):
+let t=hgU(),n=D0o(),r=n?"granted":Ev(WO4())?"unknown":"declined";
+...
+let s=n&&!t;
+...
+let u=jUp(s?"granted":"not-granted");

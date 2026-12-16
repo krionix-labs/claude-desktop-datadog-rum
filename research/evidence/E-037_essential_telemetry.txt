@@ -1,0 +1,23 @@
+E-037
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компонент: локальная ion-dist.asar (index-z5XHsaqJ.js / shared-51); удалённая shared-l-p-m-w-14
+Версия: 19.9903.1.0
+SHA-256 local index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+SHA-256 remote: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+Ориентир: datadog-rum, telemetryOff, xp/my
+Метод: чтение списка сетевых направлений и telemetryOff.
+Утверждение: `datadog-rum` и `crash-reports` имеют `toggleKey:"disableEssentialTelemetry"` и label `"Essential telemetry"`; `anthropic-telemetry` — `disableNonessentialTelemetry`. `telemetryOff()` читает `disableEssentialTelemetry`. `disableNonessentialTelemetry` в этой таблице не отключает RUM.
+Ограничения: label — строка интерфейса конфигурации; наличие пользовательского переключателя в обычном клиенте не доказано. См. E-042 о scope.
+
+Фрагмент:
+"datadog-rum":{toggleKey:"disableEssentialTelemetry",label:EO({defaultMessage:"Essential telemetry",id:"4tdiEppQ3S"}),endpoints:({anthropicHost:e})=>[{host:e,path:"/api/v2/rum",exactPath:!0,origin:"renderer",cspDirective:[],undeliveredAs503:!0,purpose:lF},...W$.map(e=>({host:e,origin:"renderer",purpose:lF}))]},
+"anthropic-telemetry":{toggleKey:"disableNonessentialTelemetry",label:EO({defaultMessage:"Nonessential telemetry",id:"UzLHrala3Q"}),...}
+
+function xp(e,t){switch(t){
+  case"disableEssentialTelemetry":return(e.telemetry?.disableEssential??e.disableEssentialTelemetry)===!0;
+  case"disableNonessentialTelemetry":return(e.telemetry?.disableNonessential??e.disableNonessentialTelemetry)===!0;
+}}
+z0={telemetryOff:()=>!!cM()?.disableEssentialTelemetry||B$()?.ci===!0,...}
+
+Удалённая сборка:
+vb={telemetryOff:(()=>eW(HA()?.disableEssentialTelemetry)||dA()?.ci===!0),...}

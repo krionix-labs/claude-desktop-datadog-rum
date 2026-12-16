@@ -1,0 +1,30 @@
+E-042
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компонент: app.asar, `.vite/build/managedConfigSchemas.js` (Electron-часть)
+Версия: 19.9903.1.0
+SHA-256 app.asar: 85c7ed7770a4ccd6fe24ce6f4daffc78106717f267ad9fd986f5862fa4162201
+SHA-256 распакованного managedConfigSchemas.js: debe49835b4b0ce7913e1faa5caf877daf09eaf9d77ee8475de1844236060073
+Ориентир: disableEssential / disableNonessential (schema)
+Метод: извлечение и чтение `.vite/build/managedConfigSchemas.js` из app.asar.
+Утверждение: оба флага описаны как управляемые настройки только для scope `3p` (third-party deployment), default=false, failClosedValue=true, remotePolicy default=true, sourceShownInSettings=true; это не пользовательский переключатель обычного 1p-клиента. Они читаются desktop/code.
+Ограничения: схема не доказывает, что конкретное развёртывание задаёт флаг; 1p/Team/Enterprise applicability зависит от управляемой конфигурации.
+
+Фрагмент:
+disableEssential:I(w().optional(),{
+  flatKey:"disableEssentialTelemetry",
+  readers:["desktop","code"],
+  support:{enabled:{scopes:["3p"],availableInVersion:"1.2581.0"},selfHosted:{execution:"none",why:"Counts as true on a session host; reports can leave until a server names the host"}},
+  remotePolicy:{default:!0,applyUnverified:!0},
+  failClosedValue:!0,sourceShownInSettings:!0,
+  title:H({defaultMessage:"Block essential telemetry",id:"rdKIIOydC8"}),
+  default:!1,category:"telemetry"
+}),
+disableNonessential:I(w().optional(),{
+  flatKey:"disableNonessentialTelemetry",
+  readers:["desktop","code"],
+  support:{enabled:{scopes:["3p"],availableInVersion:"1.2581.0"},selfHosted:{execution:"none",why:"Always counts as true: Desktop sends Anthropic no usage analytics"}},
+  remotePolicy:{default:!0,applyUnverified:!0},
+  failClosedValue:!0,sourceShownInSettings:!0,
+  title:H({defaultMessage:"Block nonessential telemetry",id:"oo4Av05fBn"}),
+  default:!1,category:"telemetry"
+})

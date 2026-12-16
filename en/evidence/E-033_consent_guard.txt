@@ -1,0 +1,31 @@
+E-033 · Startup guard
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The downloaded guard includes unreadable and held states, internal predicates and a path check. The shellRum branch can override an earlier decision. Some predicates remain unresolved.
+
+Components: shared-l-p-m-w-14-B2pSWTbE.js (remote), local index-z5XHsaqJ.js
+SHA-256 remote: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+SHA-256 local index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+Locator: s0 in init; h_ in remote; shellRum-branch
+
+Excerpt (remote):
+e=bT();iX(e!==null&&Hq(e.ipCountry)),zT();
+var e=bY(),r=eA();
+s0=e.state==="unreadable"||e.held||_E()||h_()||h$()||r!==void 0;
+var e=s0,r=qS(),i=r?"granted":C5(bT())?"unknown":"declined";
+...
+e=r&&!e;e&&rF();
+...
+var s=ih(e?"granted":"not-granted"),t=o.shellRum?.keeps;
+a({...s,...t&&{beforeSend:((n,e)=>t(n,(()=>s.beforeSend?.(n,e))))},...o.shellRum&&{trackingConsent:"not-granted",...""},...})
+
+Excerpt (h_):
+h_=(function(){return et(S.pathname).startsWith(Hc)})
+...
+Hc=`${Xc}/panel/`
+
+Excerpt (local init):
+let t=hgU(),n=D0o(),r=n?"granted":Ev(WO4())?"unknown":"declined";
+...
+let s=n&&!t;
+...
+let u=jUp(s?"granted":"not-granted");

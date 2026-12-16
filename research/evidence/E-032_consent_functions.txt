@@ -1,0 +1,29 @@
+E-032
+Тип: Выдержки из кода с редакционными сокращениями и форматированием. Возможны пропуски и нормализация записи.
+Компоненты: shared-l-p-m-w-14-B2pSWTbE.js (удалённая сборка, кэш) и локальная ion-dist.asar (D0o/Ev)
+Версия: 19.9903.1.0
+SHA-256 удалённого файла: 8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1
+SHA-256 локального index: 72cdcf5587abe2540b91a28ed0ae8e02cabe0b908ca60a694d51d93fff04a516
+SHA-256 локального shared-46: 5065406010de25aade8cc5d7d52ae3174e29793f9551175aaa77c7e5b6a902e7
+Ориентир: qS/C5 (remote), D0o/Ev (local)
+Метод: чтение распакованных JS; поиск `anthropic-consent-preferences`, `entryCache`.
+Утверждение: отсутствие серверных сведений о стране в удалённой сборке трактуется как отказ по умолчанию; локальная `D0o` в том же случае возвращает истину. Условие `entryCache==="max-age" && ipCountry===null` в обеих сборках блокирует автоматическое разрешение.
+Ограничения: фактические значения head-dataset и cookie в текущем запуске не читались; `Hq`/`sl` полностью не раскрыты.
+
+Фрагмент (удалённая сборка):
+qS=(function(){
+  var e=bT();
+  if(F.globalPrivacyControl||e?.gpcDetected||C5(e))return!1;
+  try{var r=ee.get("anthropic-consent-preferences");if(r)return Ef(r).analytics===!0}catch{return!1}
+  return e!==null&&!Hq(e.ipCountry)
+}),
+C5=(function(e){return e!==null&&e.entryCache==="max-age"&&e.ipCountry===null})
+
+Фрагмент (локальный пакет):
+function D0o(){
+  let e=WO4();
+  if(navigator.globalPrivacyControl||e?.gpcDetected||Ev(e))return!1;
+  try{let e=Wa.get("anthropic-consent-preferences");if(e)return JSON.parse(e).analytics===!0}catch{return!1}
+  return e===null||!sl(e.ipCountry)
+}
+function Ev(e){return e!==null&&e.entryCache==="max-age"&&e.ipCountry===null}

@@ -1,0 +1,19 @@
+E-034 · Consent read
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The event records an outcome and surface, optionally a previous failure. These explicit fields omit the analytics choice. Invocation cannot establish delivery.
+
+Component: assets_v1_shared-51-CN9mV57H.js (bundled web code)
+SHA-256: d21558b44699e5030177a79c52d175c023a7f8d435f4c8c6420ca38c340ef131
+Locator: function Z6, function qs
+
+Excerpt:
+function Z6(e,t,n){az("app.consent_desktop_launch_read",{attributes:{outcome:e,surface:t,...n===void 0?{}:{after_failure:n}},immediate:!0})}
+function qs(e){az("app.consent_desktop_launch_read",{attributes:{outcome:"quick_retries_used_up",surface:e}})}
+
+Excerpt (remote, outcome excerpts):
+m=(e=>{v||(bm("app.consent_desktop_launch_read",{attributes:{outcome:e,...z},immediate:!0}),v=e!=="attempted",d.b=v&&e!=="succeeded")})
+...
+t=setTimeout(()=>{w("failed@"),m("timed_out"),E()},5e3),i=()=>X.setItem(J,s);...
+m("attempted")
+...
+m(e==="failed"?e:"succeeded")

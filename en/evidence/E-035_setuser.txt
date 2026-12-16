@@ -1,0 +1,21 @@
+E-035 · Identity
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+hasOwnBackend selects install_id when true and account.uuid otherwise. The local host returns true. The downloaded implementation depends on an unresolved K.D() value. clearUser is present.
+
+Component: assets_v1_shared-0-CCCzegjP.js; assets_v1_shared-19-DwFub2HN.js (bundled web code)
+SHA-256 shared-0: ed7b4adf6d9d2c0eaf2bcf79ec448347b8d661ec86f889132151e7da6153c71d
+SHA-256 shared-19: 0ac42a8e8978b06c2a198250f4ca92dd82b514848b0d7637ef8082dadde40d3a
+Locator: mx.setUser/mx.clearUser; appHost account
+
+Excerpt (setUser):
+let E=N4(...,()=>{
+  if(r?.account?.uuid){
+    ...
+    mx.setUser({id:Bs().account?.hasOwnBackend()?r.install_id:r.account.uuid,organization_id:g?.uuid,plan:g?.rate_limit_tier??void 0,org_type:C})
+  }else w.current&&(w.current=!1,N6()),mx.clearUser()
+}),...
+Ca_(E,An(D,O,k,A,C))
+
+Excerpt (local appHost):
+var Ez={...,hasOwnBackend:()=>!0,...},...
+var dR={account:Ez,copy:Rk,page:g9,...}

@@ -1,0 +1,14 @@
+Claude Desktop 19.9903.1.0 · Windows 11 Pro 26H2 x64 · 26300.10251
+Audit signature check: claude.exe valid, Anthropic, PBC
+Datadog Browser SDK 7.6.0 · SHA-256 of installed files and decoded web responses
+
+f5d7f55db6b26fa086fda07df2f263fc0a941b1b2aa93f4bbaa687f6c6aa9eb2  claude.exe  (250943824 bytes)
+85c7ed7770a4ccd6fe24ce6f4daffc78106717f267ad9fd986f5862fa4162201  app.asar  (131481260 bytes)
+1677f0f5732ab8b874d5631f8e207e721f4c9b6ccc7e194fa963851dc42fb86a  ion-dist.asar  (235859254 bytes)
+455da71187d40294d42f22548173bb1b13ac02bac7b9d7d56f3278bde1cf2786  resources\cowork-svc.exe  (12590928 bytes)
+6b5beb3afac7b66f7091ca3ec66b2e1df4714e94e917995091c04b594e2e27d0  AppxManifest.xml  (12770 bytes)
+6a703f6b631a0fe04a868509c981444cee48478746aa913e1ad2ba559da03138  app\version  (6 bytes)
+27be37d296daaf692a4a73bba14b40b120597a3101dbaa76aad11ea8f3d317e6  Bundled vendor-datadog in ion-dist.asar  (101009 bytes)
+b8b0cdf9c45a3d6cf75157a125e60e0d0f0b084107ce9a03398f650ee315d6f5  vendor-datadog-BAS_vFDA.js  (104537 bytes)
+8205ac5c501e62d70c554e7d64affc60f764f4ef066556493ffb725da639b3f1  shared-l-p-m-w-14-B2pSWTbE.js  (543141 bytes)
+18340a6fcf402ca79bb4f038babd2ebce35169a1a65a0601c6550ef9db518786  shared-l-p-m-w-8-B7-GlDxV.js  (837385 bytes)

@@ -1,0 +1,20 @@
+E-040 · Queue and permission
+Claude Desktop 19.9903.1.0 · Static review of shortened, formatted excerpts.
+The adapter queue holds up to 500 calls. The SDK has an onGrantedOnce gate. Neither excerpt establishes that an event was sent before a choice or what survives navigation.
+
+Components: assets_v1_shared-160-B9MDH0Nz.js; vendor-datadog-BAS_vFDA.js (7.6.0)
+SHA-256 shared-160: 5b0f20ddd1cd9d27a8995ee57aea9cc45ab7773e7641ec14923c51059a18aa3c
+SHA-256 SDK: b8b0cdf9c45a3d6cf75157a125e60e0d0f0b084107ce9a03398f650ee315d6f5
+Locator: mx Proxy; ob; onGrantedOnce; tryToInit
+
+Excerpt:
+var KK={getAccount:()=>({}),...,getUser:()=>({}),getViewContext:()=>({})},Oy,YpT=[];
+function ob(e,t=!1){if(YpT.push({run:e,consent:t})>500){let e=YpT.findIndex(e=>!e.consent);YpT.splice(Math.max(e,0),1)}}
+var mx=new Proxy({},{get(e,t){return Oy?Reflect.get(Oy.datadogRum,t):t in KK?KK[t]:(...e)=>ob(n=>Reflect.get(n.datadogRum,t)(...e),t==="setTrackingConsent")}});
+
+Excerpt (SDK init):
+n.tryToInit(a.trackingConsent),
+n.onGrantedOnce((()=>{
+  if(S){C.warn("The RUM SDK is not supported in a web or service worker environment.");return}
+  (Gn()?Si():L(xi)(a,n)).then((e=>{e&&(f=e,v())})).catch(F)
+}))
