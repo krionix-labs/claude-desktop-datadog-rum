@@ -4,6 +4,10 @@
 
 **krionix · 16 декабря 2026 года · Claude Desktop для Windows 19.9903.1.0**
 
+[![Скачать для Windows x64 — Claude Telemetry Inspector v1.0.0 (ZIP)](assets/download-ru.svg)](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/download/v1.0.0/ClaudeTelemetryInspector-v1.0.0-windows-x64.zip)
+
+**Claude Telemetry Inspector v1.0.0** · ZIP · EXE без цифровой подписи · [Описание выпуска](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/tag/v1.0.0) · [SHA-256](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/download/v1.0.0/SHA256SUMS.txt)
+
 [Проверить свою установку · Windows](tools/README.ru.md) · [Как проверяли](research/method.md) · [Технический отчёт](research/report.md) · [Каталог событий](research/events_catalog.md) · [Доказательства](research/evidence_index.md)
 
 Когда я искал, как в Claude Desktop отозвать согласие на сторонний мониторинг, первым делом мне пришлось выяснить, что именно искать. Название Datadog RUM я узнал из технического аудита приложения.

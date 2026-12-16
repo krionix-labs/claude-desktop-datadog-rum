@@ -4,6 +4,10 @@
 
 **krionix · December 16, 2026 · Updated December 17 · Claude Desktop for Windows 19.9903.1.0**
 
+[![Download for Windows x64 — Claude Telemetry Inspector v1.0.0 (ZIP)](assets/download-en.svg)](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/download/v1.0.0/ClaudeTelemetryInspector-v1.0.0-windows-x64.zip)
+
+**Claude Telemetry Inspector v1.0.0** · ZIP · Unsigned EXE · [Release notes](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/tag/v1.0.0) · [SHA-256](https://github.com/krionix-labs/claude-desktop-datadog-rum/releases/download/v1.0.0/SHA256SUMS.txt)
+
 [Check your installation](tools/README.md) · [Technical report](en/report.md) · [Methods](en/method.md) · [Event catalog](en/events_catalog.md) · [Evidence](en/evidence_index.md)
 
 I wanted to know how to withdraw consent for third-party monitoring in Claude Desktop. First I had to figure out what to look for. I learned the name Datadog Real User Monitoring (RUM) from a technical audit of the app.
