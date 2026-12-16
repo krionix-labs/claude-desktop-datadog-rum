@@ -75,3 +75,7 @@ foreach ($item in $reference) {
 @($result.Linked.PSObject.Properties.Name) + @($result.Literal.PSObject.Properties.Name) |
     Sort-Object -Unique | Where-Object { $_ -notin $reference.event }
 ```
+
+## License
+
+© 2026 krionix. The inspector, scripts, tests and user guides are available under the [MIT License](LICENSE). Include this license with redistributed builds. For reference data and third-party material, see the [project licensing guide](../LICENSE.md).

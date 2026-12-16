@@ -111,3 +111,7 @@ Perhaps Anthropic could publish a portrait of its ideal customer in advance. Hei
 ---
 
 **krionix** initiated this research. Technical analysis was performed with DeepSeek Harness. The text was prepared using OpenAI software. We examined a Windows profile. Findings apply to the Claude Desktop builds studied. [Methods and limitations](en/method.md) · [Event data (CSV)](en/events_catalog.csv)
+
+## Licensing
+
+© 2026 krionix. The original research is available under [CC BY 4.0](LICENSE-CC-BY-4.0). Claude Telemetry Inspector is available under [MIT](tools/LICENSE). See [scope and suggested credit](LICENSE.md) and [third-party exclusions](THIRD-PARTY-NOTICES.md).

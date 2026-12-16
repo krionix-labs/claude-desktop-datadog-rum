@@ -111,3 +111,7 @@ Claude вычисляет начальное значение `trackingConsent` 
 ---
 
 Исследование инициировал **krionix**. Технический анализ выполнен с помощью DeepSeek Harness, текст подготовлен с помощью программного обеспечения OpenAI. Проверен профиль Windows. Результаты относятся к изученным сборкам Claude Desktop. [Методика и ограничения](research/method.md) · [Скачать каталог CSV](research/events_catalog.csv)
+
+## Лицензии
+
+© 2026 krionix. Авторские материалы исследования доступны по лицензии [CC BY 4.0](LICENSE-CC-BY-4.0), программа Claude Telemetry Inspector — по лицензии [MIT](tools/LICENSE). См. [условия и пример указания авторства](LICENSE.md) и [оговорки о материалах третьих лиц](THIRD-PARTY-NOTICES.md).
